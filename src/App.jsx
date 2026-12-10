@@ -18,6 +18,7 @@ const AdminRoutes = lazy(() => import("./admin/AdminRoutes"));
 const Home = lazy(() => import("./pages/Home"));
 const About = lazy(() => import("./pages/About"));
 const Services = lazy(() => import("./pages/Services"));
+const Portfolio = lazy(() => import("./pages/Portfolio"));
 const ServiceDetail = lazy(() => import("./pages/ServiceDetail"));
 const Careers = lazy(() => import("./pages/Careers"));
 const InternshipDetail = lazy(() => import("./pages/InternshipDetail"));
@@ -57,6 +58,7 @@ function App() {
                   element={withSuspense(BulandParwazCourse)}
                 />
                 <Route path="/services" element={withSuspense(Services)} />
+                <Route path="/portfolio" element={withSuspense(Portfolio)} />
                 <Route path="/services/:slug" element={withSuspense(ServiceDetail)} />
                 <Route path="/careers" element={withSuspense(Careers)} />
                 <Route path="/careers/apply" element={withSuspense(InternshipApply)} />

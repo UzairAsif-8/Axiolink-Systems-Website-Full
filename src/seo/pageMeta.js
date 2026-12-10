@@ -24,6 +24,12 @@ export const PAGE_META = {
       "Explore enterprise technology services: custom software development, React and Node.js full-stack development, AI and machine learning, mobile apps, game development, UI/UX design, cloud DevOps, and cybersecurity.",
     canonical: siteUrl("/services"),
   },
+  portfolio: {
+    title: "Our Portfolio | Software & Application Projects | Axiolink Systems",
+    description:
+      "Explore selected Axiolink Systems projects, including the Waqas Foodies food ordering application and Adelaide Mart currency exchange management system.",
+    canonical: siteUrl("/portfolio"),
+  },
   careers: {
     title: "Careers at Axiolink Systems | Software Jobs in Pakistan",
     description:

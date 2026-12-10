@@ -178,6 +178,40 @@ const Services = () => {
         </div>
       </section>
 
+      {/* Portfolio preview */}
+      <section className="section-padding bg-white">
+        <div className="container-custom">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-6 rounded-3xl border border-primary-100 bg-gradient-to-br from-primary-50 via-white to-navy-50 p-8 text-center shadow-sm md:flex-row md:p-10 md:text-left"
+          >
+            <div>
+              <Badge variant="primary" className="mb-4">
+                Selected projects
+              </Badge>
+              <h2 className="mb-3 text-2xl font-display font-bold text-neutral-900 sm:text-3xl">
+                See our work in action
+              </h2>
+              <p className="max-w-2xl leading-relaxed text-neutral-600">
+                Explore applications and business systems we&apos;ve built,
+                including Waqas Foodies and Adelaide Mart.
+              </p>
+            </div>
+            <Button
+              variant="primary"
+              size="lg"
+              onClick={() => navigate("/portfolio")}
+              className="shrink-0"
+            >
+              View Our Portfolio
+              <ArrowRight className="ml-2 h-5 w-5" aria-hidden="true" />
+            </Button>
+          </motion.div>
+        </div>
+      </section>
+
       {/* CTA */}
       <section className="section-padding bg-gradient-to-br from-primary-600 via-primary-700 to-navy-600">
         <div className="container-custom">
