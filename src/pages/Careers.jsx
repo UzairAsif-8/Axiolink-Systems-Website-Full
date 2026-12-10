@@ -93,10 +93,11 @@ const Careers = () => {
       <section className="section-padding bg-gradient-to-br from-primary-600 via-primary-700 to-navy-700">
         <div className="container-custom">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0.62, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="max-w-3xl mx-auto text-center"
+            transition={{ duration: 0.3, ease: "easeOut" }}
           >
             <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-4">
               Interested in Joining Us?

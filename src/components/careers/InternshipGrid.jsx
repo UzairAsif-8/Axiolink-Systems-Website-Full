@@ -37,10 +37,11 @@ const InternshipGrid = ({ internships, id = "internships" }) => {
     >
       <div className="container-custom">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0.62, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="text-center mb-10"
+          transition={{ duration: 0.3, ease: "easeOut" }}
         >
           {hasOpenings && (
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full mb-4">

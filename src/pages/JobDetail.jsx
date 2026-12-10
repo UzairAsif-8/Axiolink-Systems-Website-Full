@@ -95,19 +95,26 @@ const JobDetail = () => {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
 
-      <section className="section-padding bg-gradient-to-br from-navy-50 via-white to-primary-50 relative overflow-hidden border-b border-neutral-100">
+      <section className="section-padding !py-10 sm:!py-12 lg:!py-14 bg-gradient-to-br from-navy-50 via-white to-primary-50 relative overflow-hidden border-b border-neutral-100">
+        <div aria-hidden="true" className="absolute -right-24 -top-28 h-72 w-72 rounded-full bg-primary-200/30 blur-3xl" />
+        <div aria-hidden="true" className="absolute -bottom-32 left-1/3 h-64 w-64 rounded-full bg-emerald-100/40 blur-3xl" />
         <div className="container-custom relative z-10">
           <Link
             to="/careers#jobs"
-            className="inline-flex items-center gap-2 text-sm text-neutral-600 hover:text-primary-600 transition-colors mb-8"
+            className="inline-flex items-center gap-2 text-sm text-neutral-600 hover:text-primary-600 transition-colors mb-6"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Careers
           </Link>
 
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-4xl">
-            <div className="flex flex-wrap items-center gap-3 mb-4">
-              <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-navy-600 to-primary-600 flex items-center justify-center shadow-lg shadow-primary-500/20">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="max-w-4xl"
+          >
+            <div className="flex flex-wrap items-center gap-3 mb-5">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-gradient-to-br from-navy-600 to-primary-600 flex items-center justify-center shadow-lg shadow-primary-500/20">
                 <Briefcase className="w-7 h-7 text-white" />
               </div>
               <Badge variant="primary" size="md">{job.department}</Badge>
@@ -116,14 +123,15 @@ const JobDetail = () => {
               </Badge>
             </div>
 
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-neutral-900 mb-4">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-neutral-900 mb-3 leading-tight">
               {job.title}
             </h1>
-            <p className="text-lg text-neutral-600 leading-relaxed max-w-3xl mb-8">
+            <div className="h-1 w-16 rounded-full bg-gradient-to-r from-primary-500 to-emerald-400 mb-4" />
+            <p className="text-base sm:text-lg text-neutral-600 leading-relaxed max-w-3xl mb-6">
               {job.description}
             </p>
 
-            <Link to={`/careers/jobs/${job.slug}/apply`}>
+            <Link to={`/careers/jobs/${job.slug}/apply`} className="inline-flex">
               <Button size="lg" className="group shadow-lg shadow-primary-500/20">
                 Apply Now
                 <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -137,7 +145,9 @@ const JobDetail = () => {
         <div className="container-custom">
           <div className="grid lg:grid-cols-3 gap-8 lg:gap-10">
             <div className="lg:col-span-2">
-              <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+              <motion.div initial={{ opacity: 0.9, y: 6 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+                transition={{ duration: 0.3, ease: "easeOut" }}
+              >
                 <DetailBlock title="Responsibilities" items={job.responsibilities} />
                 <DetailBlock title="Requirements" items={job.requirements} />
                 <DetailBlock title="Benefits" items={job.benefits} />
@@ -146,10 +156,11 @@ const JobDetail = () => {
 
             <div className="lg:col-span-1">
               <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0.9, y: 6 }}
+                whileInView={{ opacity: 1, x: 0, y: 0 }}
                 viewport={{ once: true }}
                 className="lg:sticky lg:top-24 space-y-3 p-4 sm:p-6 rounded-2xl bg-neutral-50 border border-neutral-200"
+                transition={{ duration: 0.3, ease: "easeOut" }}
               >
                 <h3 className="font-semibold text-neutral-900 mb-4">At a Glance</h3>
                 <InfoRow icon={Briefcase} label="Job Type" value={job.jobType || job.type || "Full-time"} />

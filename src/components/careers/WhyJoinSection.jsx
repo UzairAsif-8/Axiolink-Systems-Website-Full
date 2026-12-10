@@ -10,10 +10,11 @@ const WhyJoinSection = () => (
     <div className="container-custom max-w-5xl">
       <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0.62, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="lg:col-span-4 lg:sticky lg:top-28"
+          transition={{ duration: 0.3, ease: "easeOut" }}
         >
           <p className="text-xs font-semibold uppercase tracking-widest text-primary-600 mb-3">
             Why join us
@@ -34,10 +35,11 @@ const WhyJoinSection = () => (
           {whyJoinItems.map((item, index) => (
             <motion.div
               key={item.title}
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0.62, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: index * 0.05 }}
+              transition={{ duration: 0.3, ease: "easeOut", delay: Math.min(index * 0.04, 0.12) }}
+              whileHover={{ y: -3 }}
               className="border-l-2 border-neutral-200 pl-5 hover:border-primary-400 transition-colors duration-300"
             >
               <h3 className="text-sm font-semibold text-neutral-900 mb-1.5">

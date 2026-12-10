@@ -9,10 +9,11 @@ const HiringProcessTimeline = ({ compact = false }) => (
     <div className={compact ? "" : "container-custom"}>
       {!compact && (
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0.62, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="text-center mb-14"
+          transition={{ duration: 0.3, ease: "easeOut" }}
         >
           <h2
             id="hiring-process-heading"
@@ -37,10 +38,10 @@ const HiringProcessTimeline = ({ compact = false }) => (
           {hiringProcessSteps.map((step, index) => (
             <motion.div
               key={step.step}
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0.62, y: 12 }}
+              whileInView={{ opacity: 1, x: 0, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: index * 0.08 }}
+              transition={{ duration: 0.3, ease: "easeOut", delay: Math.min(index * 0.04, 0.12) }}
               className="relative flex gap-5 pl-0"
             >
               <div className="relative z-10 shrink-0 w-9 h-9 rounded-full bg-gradient-to-br from-primary-500 to-primary-700 text-white text-sm font-bold flex items-center justify-center shadow-lg shadow-primary-500/30">

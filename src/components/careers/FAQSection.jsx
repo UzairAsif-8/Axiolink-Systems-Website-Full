@@ -24,10 +24,10 @@ const FAQGroup = ({ title, subtitle, items, startIndex, openIndex, setOpenIndex 
         return (
           <motion.div
             key={item.question}
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0.62, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: index * 0.03 }}
+            transition={{ duration: 0.3, ease: "easeOut", delay: Math.min(index * 0.04, 0.12) }}
             className="rounded-2xl bg-white border border-neutral-200 overflow-hidden"
           >
             <button
@@ -76,10 +76,11 @@ const FAQSection = () => {
     >
       <div className="container-custom max-w-3xl">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0.62, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="text-center mb-12"
+          transition={{ duration: 0.3, ease: "easeOut" }}
         >
           <h2
             id="faq-heading"

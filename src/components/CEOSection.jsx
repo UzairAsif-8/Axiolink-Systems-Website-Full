@@ -13,6 +13,7 @@ const CEOSection = ({ className = "" }) => {
   const [menuStyle, setMenuStyle] = useState(null);
   const appointmentRef = useRef(null);
   const menuRef = useRef(null);
+  const scrollFrameRef = useRef(0);
 
   const updateMenuPosition = useCallback(() => {
     if (!appointmentRef.current) return;
@@ -25,11 +26,20 @@ const CEOSection = ({ className = "" }) => {
       left = window.innerWidth - menuWidth - 16;
     }
 
-    setMenuStyle({
+    const nextStyle = {
       top: rect.bottom + 8,
       left: Math.max(16, left),
       width: menuWidth,
-    });
+    };
+
+    setMenuStyle((currentStyle) =>
+      currentStyle &&
+      currentStyle.top === nextStyle.top &&
+      currentStyle.left === nextStyle.left &&
+      currentStyle.width === nextStyle.width
+        ? currentStyle
+        : nextStyle
+    );
   }, []);
 
   useLayoutEffect(() => {
@@ -39,12 +49,28 @@ const CEOSection = ({ className = "" }) => {
     }
 
     updateMenuPosition();
+    const handleScroll = () => {
+      if (scrollFrameRef.current) return;
+
+      scrollFrameRef.current = window.requestAnimationFrame(() => {
+        scrollFrameRef.current = 0;
+        updateMenuPosition();
+      });
+    };
+
     window.addEventListener("resize", updateMenuPosition);
-    window.addEventListener("scroll", updateMenuPosition, true);
+    window.addEventListener("scroll", handleScroll, {
+      capture: true,
+      passive: true,
+    });
 
     return () => {
       window.removeEventListener("resize", updateMenuPosition);
-      window.removeEventListener("scroll", updateMenuPosition, true);
+      window.removeEventListener("scroll", handleScroll, true);
+      if (scrollFrameRef.current) {
+        window.cancelAnimationFrame(scrollFrameRef.current);
+        scrollFrameRef.current = 0;
+      }
     };
   }, [showAppointmentOptions, updateMenuPosition]);
 
@@ -160,10 +186,11 @@ const CEOSection = ({ className = "" }) => {
       <div className="container-custom relative z-10">
         <div className="max-w-6xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0.62, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.3, ease: "easeOut" }}
             className="rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-sm"
+            viewport={{ once: true }}
           >
             <div className="flex flex-col sm:flex-row sm:items-stretch">
               {/* Portrait — full height of card */}

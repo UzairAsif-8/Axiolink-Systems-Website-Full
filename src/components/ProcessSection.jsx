@@ -38,10 +38,11 @@ const ProcessSection = ({ steps, subtitle }) => {
         <div className="max-w-6xl mx-auto">
           {/* Header */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0.9, y: 6 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-center mb-12 md:mb-16"
+            transition={{ duration: 0.3, ease: "easeOut" }}
           >
             <Badge
               variant="primary"
@@ -61,10 +62,11 @@ const ProcessSection = ({ steps, subtitle }) => {
 
           {/* Trust signals */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0.9, y: 6 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mb-12 md:mb-16"
+            transition={{ duration: 0.3, ease: "easeOut" }}
           >
             {trustSignals.map((signal) => (
               <div
@@ -95,10 +97,10 @@ const ProcessSection = ({ steps, subtitle }) => {
                 return (
                   <motion.div
                     key={step.step}
-                    initial={{ opacity: 0, y: 24 }}
+                    initial={{ opacity: 0.9, y: 6 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-40px" }}
-                    transition={{ duration: 0.5, delay: index * 0.08 }}
+                    transition={{ duration: 0.3, ease: "easeOut", delay: Math.min(index * 0.04, 0.12) }}
                     className="relative group"
                   >
                     <div className="h-full flex flex-col rounded-2xl bg-white/[0.03] border border-white/10 p-5 md:p-6 transition-all duration-300 hover:bg-white/[0.06] hover:border-primary-500/30 hover:shadow-[0_8px_32px_-8px_rgba(59,130,246,0.2)]">

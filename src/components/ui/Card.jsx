@@ -34,9 +34,10 @@ const Card = forwardRef(function Card(
     <motion.div
       ref={ref}
       className={classes}
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3 }}
+      initial={{ opacity: 0.94, y: 4 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.28, ease: "easeOut" }}
       whileHover={hover && prefersHover ? { scale: 1.02 } : undefined}
       {...props}
     >

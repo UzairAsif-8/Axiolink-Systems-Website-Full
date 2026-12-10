@@ -9,11 +9,11 @@ const JobCard = ({ job, index = 0 }) => {
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0.62, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.5, delay: (index % 6) * 0.06 }}
-      whileHover={{ y: -6 }}
+      transition={{ duration: 0.3, ease: "easeOut", delay: Math.min(index * 0.04, 0.12) }}
+      whileHover={{ y: -4 }}
       className="group h-full"
     >
       <div className="h-full flex flex-col rounded-2xl bg-white border border-neutral-200/80 p-6 shadow-sm hover:shadow-xl hover:shadow-primary-500/10 hover:border-primary-200 transition-all duration-300">

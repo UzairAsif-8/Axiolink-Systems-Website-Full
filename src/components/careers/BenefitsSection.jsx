@@ -8,10 +8,11 @@ const BenefitsSection = () => (
   >
     <div className="container-custom max-w-4xl">
       <motion.div
-        initial={{ opacity: 0, y: 12 }}
+        initial={{ opacity: 0.62, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         className="mb-10"
+        transition={{ duration: 0.3, ease: "easeOut" }}
       >
         <h2
           id="benefits-heading"
@@ -29,10 +30,10 @@ const BenefitsSection = () => (
         {benefitsItems.map((item, index) => (
           <motion.li
             key={item}
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
+            initial={{ opacity: 0.62, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: index * 0.04 }}
+            transition={{ duration: 0.3, ease: "easeOut", delay: Math.min(index * 0.04, 0.12) }}
             className="flex items-center gap-3 py-3.5 border-b border-neutral-100 last:border-b-0 sm:[&:nth-last-child(-n+2)]:border-b-0"
           >
             <span

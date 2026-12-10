@@ -280,30 +280,6 @@
     @apply text-[0.9375rem] leading-relaxed text-neutral-600;
   }
 
-  @keyframes recruitment-popup-glow {
-  0%,
-  100% {
-    box-shadow:
-      0 20px 40px -12px rgba(37, 99, 235, 0.35),
-      0 0 0 1px rgba(255, 255, 255, 0.8);
-  }
-  50% {
-    box-shadow:
-      0 24px 48px -10px rgba(16, 185, 129, 0.28),
-      0 0 0 1px rgba(255, 255, 255, 0.9);
-  }
-}
-
-.recruitment-popup-card {
-  animation: recruitment-popup-glow 3s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .recruitment-popup-card {
-    animation: none;
-  }
-}
-
 /* Auto-scrolling tech marquee */
   .tech-marquee {
     mask-image: linear-gradient(
@@ -396,6 +372,18 @@
   }
   to {
     transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 

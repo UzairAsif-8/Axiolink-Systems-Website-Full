@@ -36,10 +36,11 @@ const JobGrid = ({ jobs, id = "jobs" }) => {
     >
       <div className="container-custom">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0.62, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="text-center mb-10"
+          transition={{ duration: 0.3, ease: "easeOut" }}
         >
           {hasOpenings && (
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-primary-700 bg-primary-50 border border-primary-200 px-3 py-1 rounded-full mb-4">

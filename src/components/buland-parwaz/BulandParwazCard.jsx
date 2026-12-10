@@ -15,10 +15,11 @@ const BulandParwazCard = () => {
     >
       <div className="container-custom">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0.62, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.3, ease: "easeOut" }}
           className="max-w-5xl mx-auto"
+          viewport={{ once: true }}
         >
           <Card hover padding="lg" className="overflow-hidden border-neutral-200/80">
             <div className="flex flex-col md:flex-row items-center gap-10 md:gap-14">

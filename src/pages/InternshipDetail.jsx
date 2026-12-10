@@ -105,12 +105,13 @@ const InternshipDetail = () => {
       />
 
       {/* Header */}
-      <section className="section-padding bg-gradient-to-br from-primary-50 via-white to-navy-50 relative overflow-hidden border-b border-neutral-100">
-        <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Cg%20fill%3D%22%233B82F6%22%20fill-opacity%3D%220.06%22%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2230%22%20r%3D%222%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-80" />
+      <section className="section-padding !py-10 sm:!py-12 lg:!py-14 bg-gradient-to-br from-primary-50 via-white to-navy-50 relative overflow-hidden border-b border-neutral-100">
+        <div aria-hidden="true" className="absolute -right-24 -top-28 h-72 w-72 rounded-full bg-primary-200/30 blur-3xl" />
+        <div aria-hidden="true" className="absolute -bottom-32 left-1/3 h-64 w-64 rounded-full bg-emerald-100/40 blur-3xl" />
         <div className="container-custom relative z-10">
           <Link
             to="/careers"
-            className="inline-flex items-center gap-2 text-sm text-neutral-600 hover:text-primary-600 transition-colors mb-8"
+            className="inline-flex items-center gap-2 text-sm text-neutral-600 hover:text-primary-600 transition-colors mb-6"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Careers
@@ -119,10 +120,11 @@ const InternshipDetail = () => {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
             className="max-w-4xl"
           >
-            <div className="flex flex-wrap items-center gap-3 mb-4">
-              <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center shadow-lg shadow-primary-500/20">
+            <div className="flex flex-wrap items-center gap-3 mb-5">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center shadow-lg shadow-primary-500/20">
                 <Icon className="w-7 h-7 text-white" />
               </div>
               <Badge variant="primary" size="md">
@@ -133,10 +135,11 @@ const InternshipDetail = () => {
               </Badge>
             </div>
 
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-neutral-900 mb-4">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-neutral-900 mb-3 leading-tight">
               {internship.title}
             </h1>
-            <p className="text-lg text-neutral-600 leading-relaxed max-w-3xl mb-8">
+            <div className="h-1 w-16 rounded-full bg-gradient-to-r from-primary-500 to-emerald-400 mb-4" />
+            <p className="text-base sm:text-lg text-neutral-600 leading-relaxed max-w-3xl mb-6">
               {internship.description}
             </p>
 
@@ -161,9 +164,10 @@ const InternshipDetail = () => {
           <div className="grid lg:grid-cols-3 gap-8 lg:gap-10">
             <div className="lg:col-span-2">
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0.9, y: 6 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
+                transition={{ duration: 0.3, ease: "easeOut" }}
               >
                 <DetailBlock title="Responsibilities" items={internship.responsibilities} />
                 <DetailBlock title="What You'll Learn" items={internship.whatYouLearn} />
@@ -194,10 +198,11 @@ const InternshipDetail = () => {
 
             <div className="lg:col-span-1">
               <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0.9, y: 6 }}
+                whileInView={{ opacity: 1, x: 0, y: 0 }}
                 viewport={{ once: true }}
                 className="lg:sticky lg:top-24 space-y-3 p-4 sm:p-6 rounded-2xl bg-neutral-50 border border-neutral-200"
+                transition={{ duration: 0.3, ease: "easeOut" }}
               >
                 <h3 className="font-semibold text-neutral-900 mb-4">At a Glance</h3>
                 <InfoRow icon={Briefcase} label="Work Mode" value={internship.workMode} />

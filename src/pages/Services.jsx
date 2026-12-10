@@ -1,5 +1,5 @@
-import { useState, useMemo } from "react";
-import { motion } from "framer-motion";
+import { useState, useMemo, useRef } from "react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import { Search, Filter, ArrowRight, Wrench } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import Badge from "../components/ui/Badge";
@@ -17,6 +17,9 @@ import { useJsonLd } from "../hooks/useJsonLd";
 import { buildBreadcrumbSchema, buildWebPageSchema } from "../seo/schemas";
 
 const Services = () => {
+  const prefersReducedMotion = useReducedMotion();
+  const heroRef = useRef(null);
+  const isHeroInView = useInView(heroRef, { amount: 0.1 });
   usePageMeta(PAGE_META.services);
   useJsonLd([
     buildWebPageSchema({
@@ -48,16 +51,62 @@ const Services = () => {
   return (
     <div className="min-h-screen pt-20">
       {/* Hero */}
-      <section className="section-padding bg-gradient-to-br from-neutral-50 via-white to-primary-50/40 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Cg%20fill%3D%22%233B82F6%22%20fill-opacity%3D%220.04%22%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2230%22%20r%3D%222%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-80" />
+      <section
+        ref={heroRef}
+        className="relative overflow-hidden bg-gradient-to-br from-neutral-50 via-white to-primary-50/40 py-16 sm:py-20 lg:py-24"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-80"
+          style={{
+            backgroundImage:
+              "radial-gradient(ellipse at 78% 24%, rgba(96,165,250,0.58), transparent 38%), radial-gradient(ellipse at 58% 100%, rgba(99,102,241,0.28), transparent 42%), linear-gradient(rgba(59,130,246,0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(59,130,246,0.055) 1px, transparent 1px)",
+            backgroundSize: "auto, auto, 44px 44px, 44px 44px",
+          }}
+        />
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 -top-32 h-[28rem] w-[28rem] rounded-full bg-primary-300/35 blur-3xl"
+          animate={
+            prefersReducedMotion || !isHeroInView
+              ? { opacity: 1 }
+              : { x: [0, -24, 0], y: [0, 18, 0], scale: [1, 1.1, 1] }
+          }
+          transition={
+            prefersReducedMotion || !isHeroInView
+              ? { duration: 0 }
+              : { duration: 15, repeat: Infinity, ease: "easeInOut" }
+          }
+        />
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-40 right-[22%] h-72 w-72 rounded-full bg-navy-200/30 blur-3xl"
+          animate={
+            prefersReducedMotion || !isHeroInView
+              ? { opacity: 1 }
+              : { x: [0, 18, 0], y: [0, -24, 0] }
+          }
+          transition={
+            prefersReducedMotion || !isHeroInView
+              ? { duration: 0 }
+              : { duration: 19, repeat: Infinity, ease: "easeInOut" }
+          }
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-[13%] top-1/2 hidden h-56 w-56 -translate-y-1/2 rounded-full border border-primary-300/30 lg:block"
+        >
+          <div className="absolute inset-6 rounded-full border border-primary-300/25" />
+          <div className="absolute -right-2 top-1/3 h-3 w-3 rounded-full bg-primary-400/70 shadow-[0_0_22px_rgba(59,130,246,0.6)]" />
+        </div>
         <div className="container-custom relative z-10">
-          <div className="text-center max-w-4xl mx-auto">
+          <div className="max-w-4xl">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="mb-6"
+              className="mb-5"
             >
-              <Badge variant="primary" size="lg" className="mb-4 gap-1.5">
+              <Badge variant="primary" size="lg" className="gap-1.5">
                 <Wrench className="w-4 h-4" />
                 Our Services
               </Badge>
@@ -66,7 +115,7 @@ const Services = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold text-neutral-900 mb-6"
+              className="mb-5 max-w-4xl text-3xl font-display font-bold leading-tight tracking-tight text-neutral-900 sm:text-4xl md:text-5xl lg:text-6xl"
             >
               Professional{" "}
               <span className="bg-gradient-to-r from-navy-600 via-primary-600 to-emerald-600 bg-clip-text text-transparent">
@@ -77,7 +126,7 @@ const Services = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="text-base sm:text-lg md:text-xl text-neutral-600 leading-relaxed"
+              className="max-w-3xl text-base leading-relaxed text-neutral-600 sm:text-lg md:text-xl"
             >
               From web and mobile to AI and gaming — sorted by what teams request
               most, so you find the right fit faster.
@@ -87,17 +136,20 @@ const Services = () => {
       </section>
 
       {/* Search & Filter — sticky on scroll */}
-      <section className="sticky top-16 md:top-20 z-30 py-4 bg-white/90 backdrop-blur-lg border-b border-neutral-100 shadow-sm">
+      <section className="sticky top-16 md:top-20 z-30 py-4 bg-white/95 border-b border-neutral-100 shadow-sm">
         <div className="container-custom">
-          <div className="flex flex-col lg:flex-row gap-4 items-stretch lg:items-center">
-            <div className="flex-1 relative max-w-xl">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400 w-5 h-5" />
+          <div className="flex flex-col lg:flex-row gap-3 lg:gap-4 items-stretch lg:items-center">
+            <div className="relative w-full min-w-0 flex-1 lg:max-w-xl">
+              <Search
+                aria-hidden="true"
+                className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400 w-5 h-5 pointer-events-none"
+              />
               <Input
-                label="Search services"
+                aria-label="Search services"
                 placeholder="Search services..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-12 bg-neutral-50 border-neutral-200 focus:border-primary-500 rounded-xl"
+                className="h-11 px-4 py-0 pl-11 leading-5 bg-neutral-50 border-neutral-200 focus:border-primary-500 rounded-xl"
               />
             </div>
             <div className="flex flex-wrap gap-2">
@@ -105,7 +157,8 @@ const Services = () => {
                 <button
                   key={category.id}
                   onClick={() => setSelectedCategory(category.id)}
-                  className={`px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 ${
+                  aria-pressed={selectedCategory === category.id}
+                  className={`inline-flex h-11 items-center justify-center whitespace-nowrap px-4 rounded-xl text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 ${
                     selectedCategory === category.id
                       ? "bg-primary-600 text-white shadow-md shadow-primary-500/25"
                       : "bg-neutral-100 text-neutral-600 hover:bg-neutral-200"
@@ -182,10 +235,11 @@ const Services = () => {
       <section className="section-padding bg-white">
         <div className="container-custom">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0.9, y: 6 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-6 rounded-3xl border border-primary-100 bg-gradient-to-br from-primary-50 via-white to-navy-50 p-8 text-center shadow-sm md:flex-row md:p-10 md:text-left"
+            transition={{ duration: 0.3, ease: "easeOut" }}
           >
             <div>
               <Badge variant="primary" className="mb-4">
@@ -217,8 +271,10 @@ const Services = () => {
         <div className="container-custom">
           <div className="max-w-4xl mx-auto text-center">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0.9, y: 6 }}
               whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.3, ease: "easeOut" }}
             >
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-white mb-6">
                 Ready to Start Your Project?

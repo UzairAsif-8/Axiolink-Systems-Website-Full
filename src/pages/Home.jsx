@@ -22,10 +22,12 @@ import { usePageMeta } from "../hooks/usePageMeta";
 import { PAGE_META } from "../seo/pageMeta";
 import { useJsonLd } from "../hooks/useJsonLd";
 import { buildWebPageSchema } from "../seo/schemas";
+import { usePageLoad } from "../context/PageLoadContext";
 
 const Antigravity = lazy(() => import("../components/Antigravity/Antigravity"));
 
 const Home = () => {
+  const { isPageReady } = usePageLoad();
   usePageMeta(PAGE_META.home);
   useJsonLd(
     buildWebPageSchema({
@@ -92,9 +94,9 @@ const Home = () => {
           <div className="text-center max-w-4xl mx-auto">
               {/* Company Slogan */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.1 }}
+              initial={{ opacity: 0.62, y: 12 }}
+              animate={isPageReady ? { opacity: 1, y: 0 } : { opacity: 0.62, y: 12 }}
+              transition={{ duration: 0.3, delay: 0 }}
               className="mb-6"
             >
               <div className="inline-block">
@@ -110,9 +112,9 @@ const Home = () => {
 
             {/* Main Heading */}
             <motion.h1
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
+              initial={{ opacity: 0.62, y: 14 }}
+              animate={isPageReady ? { opacity: 1, y: 0 } : { opacity: 0.62, y: 14 }}
+              transition={{ duration: 0.3, delay: 0.06 }}
               className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-neutral-900 mb-6 leading-tight"
             >
               Transform Your Business with{" "}
@@ -137,9 +139,9 @@ const Home = () => {
 
             {/* Description */}
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
+              initial={{ opacity: 0.65, y: 12 }}
+              animate={isPageReady ? { opacity: 1, y: 0 } : { opacity: 0.65, y: 12 }}
+              transition={{ duration: 0.3, delay: 0.12 }}
               className="text-lg text-neutral-600 mb-10 max-w-2xl mx-auto leading-relaxed"
             >
               We deliver cutting-edge enterprise solutions that drive growth,
@@ -148,9 +150,9 @@ const Home = () => {
 
             {/* CTA Buttons */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.5 }}
+              initial={{ opacity: 0.65, y: 12 }}
+              animate={isPageReady ? { opacity: 1, y: 0 } : { opacity: 0.65, y: 12 }}
+              transition={{ duration: 0.3, delay: 0.18 }}
               className="flex flex-col sm:flex-row gap-4 justify-center mb-12"
             >
               <motion.div
@@ -191,9 +193,9 @@ const Home = () => {
 
             {/* Trust Indicators */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.6 }}
+              initial={{ opacity: 0.7, y: 10 }}
+              animate={isPageReady ? { opacity: 1, y: 0 } : { opacity: 0.7, y: 10 }}
+              transition={{ duration: 0.3, delay: 0.24 }}
               className="flex flex-wrap justify-center items-center gap-6 text-neutral-500 mb-16"
             >
               <div className="flex items-center space-x-2">
@@ -226,10 +228,11 @@ const Home = () => {
 
     {/* Heading */}
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0.62, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
+      transition={{ duration: 0.3, ease: "easeOut" }}
       className="text-center mb-8"
+      viewport={{ once: true }}
     >
       <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold text-neutral-900 mb-6">
         Our <span className="gradient-text bg-gradient-to-r from-primary-600 to-navy-600 bg-clip-text text-transparent">
@@ -247,10 +250,11 @@ const Home = () => {
       {stats.map((stat, index) => (
         <motion.div
           key={index}
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0.62, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: index * 0.1 }}
+          transition={{ duration: 0.3, ease: "easeOut", delay: Math.min(index * 0.04, 0.12) }}
           className="text-center"
+          viewport={{ once: true }}
         >
           <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary-600 mb-2">
             {stat.number}
@@ -270,19 +274,22 @@ const Home = () => {
         <div className="container-custom">
           <div className="text-center mb-20">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0.62, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               className="mb-6"
+              viewport={{ once: true }}
+              transition={{ duration: 0.3, ease: "easeOut" }}
             >
               <Badge variant="secondary" size="lg" className="mb-4">
                Our Advantages
               </Badge>
             </motion.div>
             <motion.h2
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0.62, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
+              transition={{ duration: 0.3, ease: "easeOut", delay: 0.1 }}
               className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold text-neutral-900 mb-8"
+              viewport={{ once: true }}
             >
               Why Choose{" "}
               <span className="gradient-text bg-gradient-to-r from-primary-600 to-navy-600 bg-clip-text text-transparent">
@@ -290,10 +297,11 @@ const Home = () => {
               </span>
             </motion.h2>
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0.62, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
+              transition={{ duration: 0.3, ease: "easeOut", delay: 0.12 }}
               className="text-2xl text-neutral-600 max-w-4xl mx-auto leading-relaxed"
+              viewport={{ once: true }}
             >
               We combine deep technical expertise with business acumen to
               deliver solutions that drive real results for your organization.
@@ -304,11 +312,12 @@ const Home = () => {
             {features.map((feature, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0.62, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                whileHover={{ y: -10, scale: 1.02 }}
+                transition={{ duration: 0.3, ease: "easeOut", delay: Math.min(index * 0.04, 0.12) }}
+                whileHover={{ y: -4, scale: 1.01 }}
                 className="group"
+                viewport={{ once: true }}
               >
                 <Card
                   hover
@@ -335,9 +344,11 @@ const Home = () => {
         <div className="container-custom">
           <div className="text-center mb-20">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0.62, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               className="mb-6"
+              viewport={{ once: true }}
+              transition={{ duration: 0.3, ease: "easeOut" }}
             >
               <Badge variant="primary" size="lg" className="mb-4 gap-1.5">
                 <Wrench className="w-4 h-4" />
@@ -345,10 +356,11 @@ const Home = () => {
               </Badge>
             </motion.div>
             <motion.h2
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0.62, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
+              transition={{ duration: 0.3, ease: "easeOut", delay: 0.1 }}
               className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold text-neutral-900 mb-8"
+              viewport={{ once: true }}
             >
               Professional{" "}
               <span className="gradient-text bg-gradient-to-r from-navy-600 to-primary-600 bg-clip-text text-transparent">
@@ -356,18 +368,20 @@ const Home = () => {
               </span>
             </motion.h2>
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0.62, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
+              transition={{ duration: 0.3, ease: "easeOut", delay: 0.12 }}
               className="text-2xl text-neutral-600 max-w-4xl mx-auto mb-12 leading-relaxed"
+              viewport={{ once: true }}
             >
               From mobile apps to web platforms, we deliver comprehensive
               development and design services to bring your ideas to life.
             </motion.p>
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0.62, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
+              transition={{ duration: 0.3, ease: "easeOut", delay: 0.12 }}
+              viewport={{ once: true }}
             >
               <Button
                 variant="secondary"
@@ -383,7 +397,20 @@ const Home = () => {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {services.map((service, index) => (
-              <ProductCard key={service.id} product={service} index={index} />
+              <motion.div
+                key={service.id}
+                initial={{ opacity: 0.62, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{
+                  duration: 0.3,
+                  ease: "easeOut",
+                  delay: Math.min(index * 0.04, 0.12),
+                }}
+                whileHover={{ y: -4 }}
+              >
+                <ProductCard product={service} index={index} />
+              </motion.div>
             ))}
           </div>
         </div>
@@ -405,9 +432,11 @@ const Home = () => {
         <div className="container-custom relative z-10">
           <div className="max-w-5xl mx-auto text-center">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0.62, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               className="mb-8"
+              viewport={{ once: true }}
+              transition={{ duration: 0.3, ease: "easeOut" }}
             >
               <Badge
                 variant="secondary"
@@ -419,10 +448,11 @@ const Home = () => {
               </Badge>
             </motion.div>
             <motion.h2
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0.62, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
+              transition={{ duration: 0.3, ease: "easeOut", delay: 0.1 }}
               className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-display font-bold text-white mb-8 leading-tight"
+              viewport={{ once: true }}
             >
               Ready to Transform Your{" "}
               <span className="bg-gradient-to-r from-white to-primary-100 bg-clip-text text-transparent">
@@ -430,19 +460,21 @@ const Home = () => {
               </span>
             </motion.h2>
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0.62, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
+              transition={{ duration: 0.3, ease: "easeOut", delay: 0.12 }}
               className="text-2xl text-primary-100 mb-12 max-w-3xl mx-auto leading-relaxed"
+              viewport={{ once: true }}
             >
               Let's discuss how our solutions can help you achieve your business
               goals. Schedule a consultation with our experts today.
             </motion.p>
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0.62, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
+              transition={{ duration: 0.3, ease: "easeOut", delay: 0.12 }}
               className="flex flex-col sm:flex-row gap-6 justify-center"
+              viewport={{ once: true }}
             >
               <Button
                 size="xl"

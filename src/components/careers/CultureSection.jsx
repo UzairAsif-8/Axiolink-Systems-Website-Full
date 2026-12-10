@@ -8,9 +8,10 @@ const CultureSection = () => (
     <div className="container-custom">
       <div className="grid lg:grid-cols-2 gap-12 items-center">
         <motion.div
-          initial={{ opacity: 0, x: -24 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0.62, y: 12 }}
+          whileInView={{ opacity: 1, x: 0, y: 0 }}
           viewport={{ once: true }}
+          transition={{ duration: 0.3, ease: "easeOut" }}
         >
           <h2
             id="culture-heading"
@@ -27,11 +28,11 @@ const CultureSection = () => (
             {cultureValues.map((value, index) => (
               <motion.div
                 key={value.title}
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0.62, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.05 }}
-                whileHover={{ x: 4 }}
+                transition={{ duration: 0.3, ease: "easeOut", delay: Math.min(index * 0.04, 0.12) }}
+                whileHover={{ y: -3 }}
                 className="p-4 rounded-xl bg-neutral-50 border border-neutral-100 hover:border-primary-200 transition-colors"
               >
                 <h3 className="font-semibold text-neutral-900 text-sm mb-1">
@@ -46,10 +47,11 @@ const CultureSection = () => (
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, x: 24 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0.62, y: 12 }}
+          whileInView={{ opacity: 1, x: 0, y: 0 }}
           viewport={{ once: true }}
           className="relative"
+          transition={{ duration: 0.3, ease: "easeOut" }}
         >
           <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl shadow-neutral-900/10">
             <img

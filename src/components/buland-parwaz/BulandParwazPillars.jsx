@@ -35,10 +35,10 @@ const BulandParwazPillars = () => {
       <div className="container-custom">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center max-w-6xl mx-auto mb-16 lg:mb-20">
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0.9, y: 6 }}
+            whileInView={{ opacity: 1, x: 0, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.3, ease: "easeOut" }}
           >
             <p className="text-sm font-semibold uppercase tracking-widest text-primary-600 mb-3">
               About the Program
@@ -60,10 +60,10 @@ const BulandParwazPillars = () => {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0.9, y: 6 }}
+            whileInView={{ opacity: 1, x: 0, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.3, ease: "easeOut" }}
             className="relative"
           >
             <div className="rounded-2xl overflow-hidden shadow-xl shadow-neutral-900/8 ring-1 ring-neutral-200/80">
@@ -84,10 +84,10 @@ const BulandParwazPillars = () => {
           {pillars.map((pillar, index) => (
             <motion.div
               key={pillar.title}
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0.9, y: 6 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: index * 0.08 }}
+              transition={{ duration: 0.3, ease: "easeOut", delay: Math.min(index * 0.04, 0.12) }}
               className="bg-white rounded-xl border border-neutral-200/80 p-6"
             >
               <div className="w-11 h-11 rounded-lg bg-primary-50 text-primary-700 flex items-center justify-center mb-4">

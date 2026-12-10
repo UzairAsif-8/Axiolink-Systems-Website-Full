@@ -1,6 +1,7 @@
 /* eslint-disable react/no-unknown-property */
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { useLayoutEffect, useMemo, useRef } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useReducedMotion } from 'framer-motion';
 import * as THREE from 'three';
 
 const lerpGradientColor = (colors, t, target) => {
@@ -224,13 +225,34 @@ const AntigravityInner = ({
 };
 
 const Antigravity = ({ eventSource, ...props }) => {
+  const [isVisible, setIsVisible] = useState(true);
+  const prefersReducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (!eventSource || typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsVisible(entry.intersectionRatio >= 0.1),
+      { threshold: [0, 0.1] }
+    );
+    observer.observe(eventSource);
+
+    return () => observer.disconnect();
+  }, [eventSource]);
+
   return (
     <Canvas
       camera={{ position: [0, 0, 50], fov: 35 }}
       eventSource={eventSource}
+      frameloop={
+        isVisible ? (prefersReducedMotion ? 'demand' : 'always') : 'never'
+      }
       style={{ width: '100%', height: '100%' }}
     >
-      <AntigravityInner {...props} />
+      <AntigravityInner
+        {...props}
+        autoAnimate={props.autoAnimate && !prefersReducedMotion}
+      />
     </Canvas>
   );
 };

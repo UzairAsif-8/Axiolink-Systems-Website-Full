@@ -8,10 +8,10 @@ const PortfolioProjectCard = ({ project, index = 0 }) => {
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0.9, y: 6 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.5, delay: index * 0.08 }}
+      transition={{ duration: 0.3, ease: "easeOut", delay: Math.min(index * 0.04, 0.12) }}
       className="group overflow-hidden rounded-3xl border border-neutral-200/80 bg-white shadow-[0_8px_36px_-12px_rgba(15,23,42,0.16)] transition-all duration-300 hover:-translate-y-1 hover:border-primary-200/70 hover:shadow-xl"
     >
       <div

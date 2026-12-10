@@ -74,10 +74,11 @@ const TrustStrip = () => {
     <section className="py-12 bg-white border-b border-neutral-100 overflow-hidden">
       <div className="container-custom">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0.62, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="text-center mb-8"
+          transition={{ duration: 0.3, ease: "easeOut" }}
         >
           <Badge variant="secondary" size="lg" className="mb-4">
             Built with modern technologies

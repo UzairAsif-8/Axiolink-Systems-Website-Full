@@ -4,7 +4,7 @@ import PageLoadingOverlay from "../components/PageLoadingOverlay";
 
 const PageLoadContext = createContext(null);
 
-const OVERLAY_EXIT_MS = 320;
+const OVERLAY_EXIT_MS = 150;
 const OVERLAY_MAX_MS = 12000;
 
 export const PageLoadProvider = ({ children }) => {
@@ -12,19 +12,24 @@ export const PageLoadProvider = ({ children }) => {
   const [visible, setVisible] = useState(true);
   const [exiting, setExiting] = useState(false);
   const readyRef = useRef(false);
+  const completedInitialLoadRef = useRef(false);
   const maxWaitTimerRef = useRef(null);
 
   const finishLoading = useCallback(() => {
     if (readyRef.current) return;
     readyRef.current = true;
+    if (completedInitialLoadRef.current) return;
+    completedInitialLoadRef.current = true;
     setExiting(true);
     window.setTimeout(() => setVisible(false), OVERLAY_EXIT_MS);
   }, []);
 
   useEffect(() => {
     readyRef.current = false;
-    setVisible(true);
-    setExiting(false);
+    if (!completedInitialLoadRef.current) {
+      setVisible(true);
+      setExiting(false);
+    }
 
     maxWaitTimerRef.current = window.setTimeout(finishLoading, OVERLAY_MAX_MS);
 
@@ -44,7 +49,7 @@ export const PageLoadProvider = ({ children }) => {
   }, [finishLoading]);
 
   return (
-    <PageLoadContext.Provider value={{ markPageReady }}>
+    <PageLoadContext.Provider value={{ markPageReady, isPageReady: !visible }}>
       {children}
       {visible ? <PageLoadingOverlay exiting={exiting} /> : null}
     </PageLoadContext.Provider>

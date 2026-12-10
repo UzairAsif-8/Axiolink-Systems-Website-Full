@@ -5,8 +5,10 @@ import Badge from "../ui/Badge";
 import Button from "../ui/Button";
 import { floatingTechIcons } from "./internshipIcons";
 import { COMPANY_NAME } from "../../data/company";
+import { usePageLoad } from "../../context/PageLoadContext";
 
 const CareersHero = () => {
+  const { isPageReady } = usePageLoad();
   return (
     <section
       className="relative min-h-[70dvh] sm:min-h-[85vh] flex items-center pt-20 sm:pt-24 pb-12 sm:pb-16 overflow-hidden bg-white"
@@ -48,17 +50,22 @@ const CareersHero = () => {
 
       <div className="container-custom relative z-10">
         <div className="max-w-4xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-          >
-            <Badge variant="primary" size="lg" className="mb-6 gap-1.5">
-              <Sparkles className="w-4 h-4" />
-              Careers at {COMPANY_NAME}
-            </Badge>
+          <div>
+            <motion.div
+              initial={{ opacity: 0.62, y: 12 }}
+              animate={isPageReady ? { opacity: 1, y: 0 } : { opacity: 0.62, y: 12 }}
+              transition={{ duration: 0.3 }}
+            >
+              <Badge variant="primary" size="lg" className="mb-6 gap-1.5">
+                <Sparkles className="w-4 h-4" />
+                Careers at {COMPANY_NAME}
+              </Badge>
+            </motion.div>
 
-            <h1
+            <motion.h1
+              initial={{ opacity: 0.62, y: 14 }}
+              animate={isPageReady ? { opacity: 1, y: 0 } : { opacity: 0.62, y: 14 }}
+              transition={{ duration: 0.3, delay: 0.06 }}
               id="careers-hero-heading"
               className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-bold text-neutral-900 mb-6 leading-tight"
             >
@@ -66,21 +73,36 @@ const CareersHero = () => {
               <span className="bg-gradient-to-r from-navy-600 via-primary-600 to-emerald-600 bg-clip-text text-transparent">
                 {COMPANY_NAME}
               </span>
-            </h1>
+            </motion.h1>
 
-            <p className="text-lg md:text-xl text-neutral-600 mb-10 max-w-3xl mx-auto leading-relaxed">
+            <motion.p
+              initial={{ opacity: 0.65, y: 12 }}
+              animate={isPageReady ? { opacity: 1, y: 0 } : { opacity: 0.65, y: 12 }}
+              transition={{ duration: 0.3, delay: 0.12 }}
+              className="text-lg md:text-xl text-neutral-600 mb-10 max-w-3xl mx-auto leading-relaxed"
+            >
               Join a team that builds enterprise software, AI solutions, and
               digital products — with mentorship, ownership, and room to grow
               across engineering, design, and business.
-            </p>
+            </motion.p>
 
-            <Link to="/contact">
-              <Button size="lg" className="group shadow-lg shadow-primary-500/20">
-                Get in Touch
-                <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </Button>
-            </Link>
-          </motion.div>
+            <motion.div
+              initial={{ opacity: 0.65, y: 12 }}
+              animate={isPageReady ? { opacity: 1, y: 0 } : { opacity: 0.65, y: 12 }}
+              transition={{ duration: 0.3, delay: 0.18 }}
+              className="inline-block"
+            >
+              <Link to="/contact">
+                <Button
+                  size="lg"
+                  className="group shadow-lg shadow-primary-500/20"
+                >
+                  Get in Touch
+                  <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </Button>
+              </Link>
+            </motion.div>
+          </div>
         </div>
       </div>
     </section>

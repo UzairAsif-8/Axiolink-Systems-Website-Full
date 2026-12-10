@@ -127,8 +127,10 @@ const BlogPost = () => {
     <div className="min-h-screen pt-20">
       <ReadingProgress />
 
-      <section className="section-padding bg-gradient-to-br from-primary-50 to-navy-50 pb-10 md:pb-14">
-        <div className="container-custom">
+      <section className="relative overflow-hidden section-padding bg-gradient-to-br from-primary-50 via-white to-navy-50 pb-10 md:pb-14">
+        <div className="pointer-events-none absolute -right-28 -top-32 h-80 w-80 rounded-full bg-primary-200/30 blur-3xl" aria-hidden="true" />
+        <div className="pointer-events-none absolute -bottom-40 left-1/4 h-72 w-72 rounded-full bg-navy-200/20 blur-3xl" aria-hidden="true" />
+        <div className="container-custom relative">
           <div className="max-w-3xl mx-auto">
             <BlogBreadcrumbs
               items={[
@@ -138,18 +140,22 @@ const BlogPost = () => {
               ]}
             />
 
-            <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }}>
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: "easeOut" }}
+            >
               <Link to={`/blog/category/${category}`}>
-                <Badge variant="primary" size="lg" className="mb-5 capitalize">
+                <Badge variant="primary" size="lg" className="mb-5 capitalize shadow-sm">
                   {category}
                 </Badge>
               </Link>
 
-              <h1 className="text-3xl sm:text-4xl md:text-[2.75rem] font-display font-bold text-neutral-900 mb-5 leading-[1.15] tracking-tight text-balance">
+              <h1 className="text-3xl sm:text-4xl md:text-[2.75rem] font-display font-bold bg-gradient-to-r from-neutral-900 via-primary-800 to-neutral-900 bg-clip-text text-transparent mb-5 leading-[1.15] tracking-tight text-balance">
                 {post.title}
               </h1>
 
-              <p className="text-lg md:text-xl text-neutral-600 mb-7 leading-relaxed text-balance">
+              <p className="text-base sm:text-lg md:text-xl text-neutral-600 mb-7 leading-relaxed text-balance">
                 {post.excerpt}
               </p>
 

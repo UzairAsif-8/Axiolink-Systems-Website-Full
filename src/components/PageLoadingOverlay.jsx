@@ -10,7 +10,7 @@ const PageLoadingOverlay = ({ exiting = false }) => {
       aria-busy={!exiting}
       initial={{ opacity: 1 }}
       animate={{ opacity: exiting ? 0 : 1 }}
-      transition={{ duration: 0.32, ease: "easeInOut" }}
+      transition={{ duration: 0.15, ease: "easeOut" }}
       className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white"
     >
       <div className="flex flex-col items-center gap-6 px-6 text-center">

@@ -34,7 +34,7 @@ const Portfolio = () => {
 
   return (
     <div className="min-h-screen pt-20">
-      <section className="section-padding relative overflow-hidden bg-gradient-to-br from-neutral-50 via-white to-primary-50/50">
+      <section className="relative overflow-hidden border-b border-neutral-100 bg-gradient-to-br from-neutral-50 via-white to-primary-50/50 py-16 sm:py-20 lg:py-24">
         <div
           className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-primary-100/60 blur-3xl"
           aria-hidden="true"
@@ -48,19 +48,19 @@ const Portfolio = () => {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="mx-auto max-w-4xl text-center"
+            className="max-w-4xl"
           >
-            <Badge variant="primary" size="lg" className="mb-6 gap-2">
+            <Badge variant="primary" size="lg" className="mb-5 gap-2">
               <Briefcase className="h-4 w-4" aria-hidden="true" />
               Selected Work
             </Badge>
-            <h1 className="mb-6 text-3xl font-display font-bold text-neutral-900 sm:text-4xl md:text-5xl lg:text-6xl">
+            <h1 className="mb-5 max-w-3xl text-3xl font-display font-bold leading-tight tracking-tight text-neutral-900 sm:text-4xl md:text-5xl lg:text-6xl">
               Solutions made{" "}
               <span className="bg-gradient-to-r from-navy-600 via-primary-600 to-emerald-600 bg-clip-text text-transparent">
                 real
               </span>
             </h1>
-            <p className="mx-auto max-w-3xl text-base leading-relaxed text-neutral-600 sm:text-lg md:text-xl">
+            <p className="max-w-3xl text-base leading-relaxed text-neutral-600 sm:text-lg md:text-xl">
               Explore production-ready software and the digital products we
               create at Axiolink Systems.
             </p>
@@ -74,10 +74,11 @@ const Portfolio = () => {
       >
         <div className="container-custom">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0.9, y: 6 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="mx-auto mb-12 max-w-3xl text-center md:mb-16"
+            transition={{ duration: 0.3, ease: "easeOut" }}
           >
             <Badge variant="secondary" className="mb-4 gap-2">
               <Layers3 className="h-4 w-4" aria-hidden="true" />
@@ -113,10 +114,11 @@ const Portfolio = () => {
       >
         <div className="container-custom">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0.9, y: 6 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="mx-auto mb-12 max-w-3xl text-center md:mb-16"
+            transition={{ duration: 0.3, ease: "easeOut" }}
           >
             <Badge variant="primary" className="mb-4 gap-2">
               <Sparkles className="h-4 w-4" aria-hidden="true" />
@@ -147,10 +149,11 @@ const Portfolio = () => {
             </div>
           ) : (
             <motion.div
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0.9, y: 6 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl border border-primary-100 bg-white p-8 shadow-[0_8px_36px_-12px_rgba(15,23,42,0.12)] sm:p-12 lg:p-16"
+              transition={{ duration: 0.3, ease: "easeOut" }}
             >
               <div
                 className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full bg-primary-100/70 blur-3xl"
@@ -194,10 +197,11 @@ const Portfolio = () => {
       <section className="section-padding bg-gradient-to-br from-primary-600 via-primary-700 to-navy-600">
         <div className="container-custom">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0.9, y: 6 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="mx-auto max-w-4xl text-center"
+            transition={{ duration: 0.3, ease: "easeOut" }}
           >
             <h2 className="mb-6 text-3xl font-display font-bold text-white sm:text-4xl md:text-5xl">
               Have a project in mind?

@@ -1,6 +1,6 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { useNavigate, useParams, Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import { Search, Calendar, User, ArrowRight, Tag, ChevronLeft, ChevronRight } from "lucide-react";
 import Card from "../components/ui/Card";
 import Badge from "../components/ui/Badge";
@@ -25,6 +25,9 @@ const formatDate = (dateString) =>
   });
 
 const BlogArchive = ({ filterType = null }) => {
+  const prefersReducedMotion = useReducedMotion();
+  const heroRef = useRef(null);
+  const isHeroInView = useInView(heroRef, { amount: 0.1 });
   const navigate = useNavigate();
   const params = useParams();
   const [searchTerm, setSearchTerm] = useState("");
@@ -118,22 +121,80 @@ const BlogArchive = ({ filterType = null }) => {
 
   return (
     <div className="min-h-screen pt-20">
-      <section className="section-padding bg-gradient-to-br from-primary-50 to-navy-50 pb-12 md:pb-16">
-        <div className="container-custom">
+      <section
+        ref={heroRef}
+        className="relative overflow-hidden section-padding bg-gradient-to-br from-primary-50 via-white to-navy-50 pb-12 md:pb-16"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-85"
+          style={{
+            backgroundImage:
+              "radial-gradient(ellipse at 82% 18%, rgba(96,165,250,0.52), transparent 36%), radial-gradient(ellipse at 18% 92%, rgba(99,102,241,0.25), transparent 42%), radial-gradient(circle at 1px 1px, rgba(79,70,229,0.12) 1px, transparent 0)",
+            backgroundSize: "auto, auto, 32px 32px",
+          }}
+        />
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full bg-primary-300/35 blur-3xl"
+          animate={
+            prefersReducedMotion || !isHeroInView
+              ? { opacity: 1 }
+              : { x: [0, -20, 0], y: [0, 18, 0], scale: [1, 1.08, 1] }
+          }
+          transition={
+            prefersReducedMotion || !isHeroInView
+              ? { duration: 0 }
+              : { duration: 16, repeat: Infinity, ease: "easeInOut" }
+          }
+        />
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-36 -left-20 h-80 w-80 rounded-full bg-navy-200/30 blur-3xl"
+          animate={
+            prefersReducedMotion || !isHeroInView
+              ? { opacity: 1 }
+              : { x: [0, 24, 0], y: [0, -18, 0] }
+          }
+          transition={
+            prefersReducedMotion || !isHeroInView
+              ? { duration: 0 }
+              : { duration: 20, repeat: Infinity, ease: "easeInOut" }
+          }
+        />
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-[15%] top-1/2 hidden h-2 w-2 rounded-full bg-primary-400/80 shadow-[0_0_32px_12px_rgba(59,130,246,0.22)] lg:block"
+          animate={
+            prefersReducedMotion || !isHeroInView
+              ? { opacity: 1 }
+              : { y: [0, -10, 0], opacity: [0.55, 1, 0.55] }
+          }
+          transition={
+            prefersReducedMotion || !isHeroInView
+              ? { duration: 0 }
+              : { duration: 5, repeat: Infinity, ease: "easeInOut" }
+          }
+        />
+        <div className="container-custom relative z-10">
           <div className="max-w-3xl mx-auto">
             <BlogBreadcrumbs items={breadcrumbs} />
-            <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }}>
-              <Badge variant="primary" size="lg" className="mb-5">
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: "easeOut" }}
+            >
+              <Badge variant="primary" size="lg" className="mb-5 shadow-sm">
                 {filterType ? "Filtered" : "Insights & Updates"}
               </Badge>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-neutral-900 mb-5 leading-tight tracking-tight">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-neutral-900 mb-5 leading-tight tracking-tight text-balance">
                 {filterType ? (
-                  <span className="capitalize">{pageTitle}</span>
+                  <span className="capitalize gradient-text">{pageTitle}</span>
                 ) : (
                   <>Enterprise Technology <span className="gradient-text">Insights</span></>
                 )}
               </h1>
-              <p className="text-lg md:text-xl text-neutral-600 leading-relaxed max-w-2xl">
+              <p className="text-base sm:text-lg md:text-xl text-neutral-600 leading-relaxed max-w-2xl text-balance">
                 {filterType === "category"
                   ? `All articles in ${pageTitle.toLowerCase()}.`
                   : filterType === "tag"
@@ -223,9 +284,10 @@ const BlogArchive = ({ filterType = null }) => {
                 {paginatedPosts.map((post, index) => (
                   <motion.div
                     key={post.id}
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 0.9, y: 6 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.05 }}
+                    transition={{ duration: 0.3, ease: "easeOut", delay: Math.min(index * 0.04, 0.12) }}
+                    viewport={{ once: true }}
                   >
                     <Card hover className="h-full">
                       <div className="flex flex-col h-full p-5 md:p-6">

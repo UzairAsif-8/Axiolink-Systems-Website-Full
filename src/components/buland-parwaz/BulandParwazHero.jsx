@@ -7,10 +7,11 @@ import { COMPANY_NAME } from "../../data/company";
 const BulandParwazHero = ({ onExploreCourses, onVerifyCertificate }) => {
   return (
     <section
-      className="relative pt-24 sm:pt-28 pb-16 sm:pb-20 overflow-hidden bg-white"
+      className="relative pt-24 sm:pt-28 pb-12 sm:pb-16 overflow-hidden bg-gradient-to-br from-emerald-50/70 via-white to-primary-50/60"
       aria-labelledby="buland-parwaz-heading"
     >
-      <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Cg%20fill%3D%22%2310B981%22%20fill-opacity%3D%220.05%22%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2230%22%20r%3D%222%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-90 pointer-events-none" />
+      <div aria-hidden="true" className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-emerald-200/35 blur-3xl pointer-events-none" />
+      <div aria-hidden="true" className="absolute -left-24 bottom-0 h-64 w-64 rounded-full bg-primary-100/50 blur-3xl pointer-events-none" />
 
       <div className="container-custom relative z-10">
         <div className="max-w-4xl mx-auto text-center">
@@ -18,10 +19,10 @@ const BulandParwazHero = ({ onExploreCourses, onVerifyCertificate }) => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="mb-6 sm:mb-8"
+            className="mb-4 sm:mb-5"
           >
             <div className="inline-flex w-full justify-center px-4 sm:px-8">
-              <div className="w-full max-w-[9rem] sm:max-w-[10rem] md:max-w-[11rem] lg:max-w-[12rem] bg-white rounded-2xl">
+              <div className="w-full max-w-[8rem] sm:max-w-[9rem] md:max-w-[10rem] bg-white/80 rounded-2xl p-2 shadow-lg shadow-emerald-900/5 ring-1 ring-white">
                 <img
                   src={BulandParwazLogo}
                   alt="Buland Parwaz Program"
@@ -36,18 +37,19 @@ const BulandParwazHero = ({ onExploreCourses, onVerifyCertificate }) => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            <p className="text-sm font-semibold uppercase tracking-widest text-emerald-700 mb-4">
+            <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] text-emerald-700 mb-3">
               {COMPANY_NAME}
             </p>
 
             <h1
               id="buland-parwaz-heading"
-              className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-neutral-900 mb-5 leading-tight"
+              className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-neutral-900 mb-4 leading-tight"
             >
               Buland Parwaz Program
             </h1>
 
-            <p className="text-lg md:text-xl text-neutral-600 max-w-2xl mx-auto leading-relaxed mb-10">
+            <div className="h-1 w-16 rounded-full bg-gradient-to-r from-emerald-500 to-primary-500 mx-auto mb-4" />
+            <p className="text-base sm:text-lg md:text-xl text-neutral-600 max-w-2xl mx-auto leading-relaxed mb-7">
               A structured professional training initiative offering bootcamps,
               courses, workshops, and mentorship to build industry-ready skills.
             </p>

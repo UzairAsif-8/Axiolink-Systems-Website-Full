@@ -79,11 +79,13 @@ const ServiceDetail = () => {
 
   return (
     <div className="min-h-screen pt-20">
-      <section className="section-padding bg-gradient-to-br from-neutral-50 to-primary-50/30">
-        <div className="container-custom">
+      <section className="section-padding !py-10 sm:!py-12 lg:!py-14 relative overflow-hidden bg-gradient-to-br from-primary-50/70 via-white to-navy-50/70">
+        <div aria-hidden="true" className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-primary-200/30 blur-3xl" />
+        <div aria-hidden="true" className="absolute -bottom-28 left-1/4 h-64 w-64 rounded-full bg-emerald-100/40 blur-3xl" />
+        <div className="container-custom relative z-10">
           <Link
             to="/services"
-            className="inline-flex items-center text-primary-600 hover:text-primary-700 mb-8 transition-colors"
+            className="inline-flex items-center text-primary-600 hover:text-primary-700 mb-6 transition-colors"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
             Back to Services
@@ -91,10 +93,12 @@ const ServiceDetail = () => {
 
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0.9, y: 6 }}
+              whileInView={{ opacity: 1, x: 0, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.3, ease: "easeOut" }}
             >
-              <div className="flex flex-wrap items-center gap-2 mb-4">
+              <div className="flex flex-wrap items-center gap-2 mb-5">
                 <Badge variant="primary" size="lg" className="gap-1.5">
                   <Wrench className="w-4 h-4" />
                   {categoryLabel} Service
@@ -105,10 +109,11 @@ const ServiceDetail = () => {
                   </Badge>
                 )}
               </div>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-neutral-900 mb-6">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-neutral-900 mb-4 leading-tight">
                 {service.title}
               </h1>
-              <p className="text-base sm:text-lg md:text-xl text-neutral-600 mb-8 leading-relaxed">
+              <div className="h-1 w-16 rounded-full bg-gradient-to-r from-primary-500 to-emerald-400 mb-5" />
+              <p className="text-base sm:text-lg md:text-xl text-neutral-600 mb-7 leading-relaxed max-w-2xl">
                 {service.description}
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
@@ -132,16 +137,18 @@ const ServiceDetail = () => {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.2 }}
-              className="relative rounded-2xl overflow-hidden shadow-2xl"
+              initial={{ opacity: 0.9, y: 6 }}
+              whileInView={{ opacity: 1, x: 0, y: 0 }}
+              transition={{ duration: 0.3, ease: "easeOut", delay: 0.12 }}
+              viewport={{ once: true }}
+              className="relative rounded-2xl overflow-hidden border border-white/80 shadow-xl shadow-navy-900/10"
             >
               <img
                 src={service.image}
                 alt={service.title}
-                className="w-full h-80 lg:h-96 object-cover"
+                className="w-full h-64 sm:h-72 lg:h-80 object-cover"
               />
+              <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-navy-950/20 to-transparent" />
             </motion.div>
           </div>
         </div>
@@ -152,9 +159,11 @@ const ServiceDetail = () => {
         <div className="container-custom">
           <div className="max-w-4xl mx-auto">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0.9, y: 6 }}
               whileInView={{ opacity: 1, y: 0 }}
               className="text-center mb-16"
+              viewport={{ once: true }}
+              transition={{ duration: 0.3, ease: "easeOut" }}
             >
               <h2 className="text-3xl md:text-4xl font-display font-bold text-neutral-900 mb-6">
                 What&apos;s Included
@@ -168,10 +177,11 @@ const ServiceDetail = () => {
               {service.features.map((feature, index) => (
                 <motion.div
                   key={feature}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0.9, y: 6 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.05 }}
+                  transition={{ duration: 0.3, ease: "easeOut", delay: Math.min(index * 0.04, 0.12) }}
                   className="flex items-start gap-4 p-4 bg-neutral-50 rounded-xl"
+                  viewport={{ once: true }}
                 >
                   <CheckCircle className="w-6 h-6 text-primary-600 mt-0.5 shrink-0" />
                   <span className="font-medium text-neutral-800">{feature}</span>
@@ -187,9 +197,11 @@ const ServiceDetail = () => {
         <div className="container-custom">
           <div className="max-w-6xl mx-auto">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0.9, y: 6 }}
               whileInView={{ opacity: 1, y: 0 }}
               className="text-center mb-16"
+              viewport={{ once: true }}
+              transition={{ duration: 0.3, ease: "easeOut" }}
             >
               <h2 className="text-3xl md:text-4xl font-display font-bold text-neutral-900 mb-6">
                 Why Choose This Service
@@ -205,9 +217,10 @@ const ServiceDetail = () => {
                 return (
                   <motion.div
                     key={benefit.title}
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 0.9, y: 6 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.1 }}
+                    transition={{ duration: 0.3, ease: "easeOut", delay: Math.min(index * 0.04, 0.12) }}
+                    viewport={{ once: true }}
                   >
                     <Card className="h-full text-center p-8">
                       <div className="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center mx-auto mb-4">
@@ -238,9 +251,11 @@ const ServiceDetail = () => {
         <div className="container-custom">
           <div className="max-w-6xl mx-auto">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0.9, y: 6 }}
               whileInView={{ opacity: 1, y: 0 }}
               className="text-center mb-16"
+              viewport={{ once: true }}
+              transition={{ duration: 0.3, ease: "easeOut" }}
             >
               <h2 className="text-3xl md:text-4xl font-display font-bold text-neutral-900 mb-6">
                 What Our Clients Say
@@ -251,8 +266,10 @@ const ServiceDetail = () => {
               {service.testimonials.map((testimonial) => (
                 <motion.div
                   key={testimonial.name}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0.9, y: 6 }}
                   whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.3, ease: "easeOut" }}
                 >
                   <Card className="p-8 h-full">
                     <div className="flex items-center mb-4">
@@ -294,8 +311,10 @@ const ServiceDetail = () => {
         <div className="container-custom">
           <div className="max-w-4xl mx-auto text-center">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0.9, y: 6 }}
               whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.3, ease: "easeOut" }}
             >
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-white mb-6">
                 Ready to Get Started?

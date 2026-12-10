@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ArrowRight, Briefcase, GraduationCap, Sparkles, X } from "lucide-react";
 import { fetchPublicSettings } from "../api/public";
 
@@ -67,28 +67,41 @@ function isPopupEnabled(type, popups) {
 function PopupCard({ type, onDismiss, stackIndex = 0 }) {
   const config = POPUP_CONFIG[type];
   const Icon = config.Icon;
+  const prefersReducedMotion = useReducedMotion();
 
   return (
     <motion.div
       role="alertdialog"
       aria-labelledby={`recruitment-popup-${type}-title`}
-      layout
-      initial={{ opacity: 0, x: 72, y: 24, scale: 0.94 }}
+      layout={!prefersReducedMotion}
+      initial={prefersReducedMotion ? false : { opacity: 0, x: 72, y: 24, scale: 0.94 }}
       animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
-      exit={{ opacity: 0, x: 48, y: 12, scale: 0.96 }}
-      transition={{
-        type: "spring",
-        damping: 22,
-        stiffness: 280,
-        delay: stackIndex * 0.18,
-      }}
-      className={`recruitment-popup-card relative w-[min(100vw-2rem,22rem)] shrink-0 overflow-hidden rounded-2xl border border-white/60 bg-white/95 backdrop-blur-md shadow-2xl ${config.glow}`}
+      exit={prefersReducedMotion ? undefined : { opacity: 0, x: 48, y: 12, scale: 0.96 }}
+      transition={
+        prefersReducedMotion
+          ? { duration: 0 }
+          : {
+              type: "spring",
+              damping: 22,
+              stiffness: 280,
+              delay: stackIndex * 0.18,
+            }
+      }
+      className={`relative w-[min(100vw-2rem,22rem)] shrink-0 overflow-hidden rounded-2xl border border-white/60 bg-white/95 backdrop-blur-md shadow-2xl ${config.glow}`}
     >
       <div className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${config.accent}`} />
       <motion.div
         className={`absolute -right-8 -top-8 h-24 w-24 rounded-full bg-gradient-to-br ${config.accent} opacity-20 blur-2xl`}
-        animate={{ scale: [1, 1.15, 1], opacity: [0.15, 0.28, 0.15] }}
-        transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+        animate={
+          prefersReducedMotion
+            ? { opacity: 0.15 }
+            : { scale: [1, 1.15, 1], opacity: [0.15, 0.28, 0.15] }
+        }
+        transition={
+          prefersReducedMotion
+            ? { duration: 0 }
+            : { duration: 3, repeat: Infinity, ease: "easeInOut" }
+        }
       />
 
       <button
@@ -104,16 +117,28 @@ function PopupCard({ type, onDismiss, stackIndex = 0 }) {
         <div className="mb-3 flex items-center gap-3">
           <motion.div
             className={`flex h-11 w-11 items-center justify-center rounded-xl ${config.iconBg}`}
-            animate={{ rotate: [0, -4, 4, 0] }}
-            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+            animate={prefersReducedMotion ? undefined : { rotate: [0, -4, 4, 0] }}
+            transition={
+              prefersReducedMotion
+                ? { duration: 0 }
+                : { duration: 4, repeat: Infinity, ease: "easeInOut" }
+            }
           >
             <Icon className="h-5 w-5" />
           </motion.div>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-700">
             <motion.span
               className="h-1.5 w-1.5 rounded-full bg-emerald-500"
-              animate={{ scale: [1, 1.4, 1], opacity: [1, 0.5, 1] }}
-              transition={{ duration: 1.2, repeat: Infinity }}
+              animate={
+                prefersReducedMotion
+                  ? undefined
+                  : { scale: [1, 1.4, 1], opacity: [1, 0.5, 1] }
+              }
+              transition={
+                prefersReducedMotion
+                  ? { duration: 0 }
+                  : { duration: 1.2, repeat: Infinity }
+              }
             />
             {config.badge}
           </span>

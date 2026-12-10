@@ -19,7 +19,7 @@ const ScrollToTop = () => {
 
         if (element) {
           element.scrollIntoView({
-            behavior: "smooth",
+            behavior: "auto",
             block: "start",
           });
         } else {

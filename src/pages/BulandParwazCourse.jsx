@@ -315,15 +315,13 @@ const BulandParwazCourse = () => {
 
       {/* ================= HERO SECTION ================= */}
 
-      <section className="
-        bg-gradient-to-br
-        from-primary-50
-        via-white
-        to-navy-50
-        py-12
-      ">
+      <section className="relative overflow-hidden border-b border-neutral-100 bg-gradient-to-br from-primary-50 via-white to-navy-50 py-10 sm:py-14">
+        <div
+          className="pointer-events-none absolute -right-20 top-0 h-72 w-72 rounded-full bg-primary-200/40 blur-3xl"
+          aria-hidden="true"
+        />
 
-        <div className="container-custom">
+        <div className="container-custom relative z-10">
 
 
           <Link
@@ -372,7 +370,7 @@ const BulandParwazCourse = () => {
 
               className="
                 lg:col-span-2
-                space-y-8
+                  space-y-6
               "
 
             >
@@ -382,12 +380,12 @@ const BulandParwazCourse = () => {
               {/* IMAGE CARD */}
 
               <div className="
-                bg-white
+                bg-white/90
                 rounded-3xl
                 border
-                border-neutral-200
-                shadow-xl
-                p-6
+                border-neutral-200/80
+                shadow-lg
+                p-5 sm:p-6
                 flex
                 justify-center
                 items-center
@@ -401,7 +399,7 @@ const BulandParwazCourse = () => {
                   alt={course.title}
 
                   className="
-                    max-h-[360px]
+                    max-h-[320px]
                     w-auto
                     object-contain
                     rounded-2xl
@@ -481,8 +479,7 @@ const BulandParwazCourse = () => {
 
 
                 <h1 className="
-                  text-3xl
-                  lg:text-4xl
+                  text-2xl sm:text-3xl
                   font-display
                   font-bold
                   text-neutral-900
@@ -1097,10 +1094,7 @@ const BulandParwazCourse = () => {
 
             <motion.div
 
-              initial={{
-                opacity: 0,
-                y: 20
-              }}
+              initial={{ opacity: 0.9, y: 6 }}
 
               whileInView={{
                 opacity: 1,
@@ -1115,7 +1109,7 @@ const BulandParwazCourse = () => {
   lg:sticky
   lg:top-24
 "
-
+              transition={{ duration: 0.3, ease: "easeOut" }}
             >
 
               {

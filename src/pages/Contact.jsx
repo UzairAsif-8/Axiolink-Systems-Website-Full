@@ -4,6 +4,7 @@ import { Mail, Phone, Clock, Send, CheckCircle } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import Card from "../components/ui/Card";
+import Badge from "../components/ui/Badge";
 import Button from "../components/ui/Button";
 import Input from "../components/ui/Input";
 import Textarea from "../components/ui/Textarea";
@@ -18,8 +19,10 @@ import { usePageMeta } from "../hooks/usePageMeta";
 import { PAGE_META } from "../seo/pageMeta";
 import { useJsonLd } from "../hooks/useJsonLd";
 import { buildContactPageSchema, buildBreadcrumbSchema } from "../seo/schemas";
+import { usePageLoad } from "../context/PageLoadContext";
 
 const Contact = () => {
+  const { isPageReady } = usePageLoad();
   usePageMeta(PAGE_META.contact);
   useJsonLd([
     buildContactPageSchema(),
@@ -140,23 +143,66 @@ const Contact = () => {
   return (
     <div className="min-h-screen pt-20">
       {/* Hero Section */}
-      <section className="section-padding bg-gradient-to-br from-primary-50 to-navy-50">
-        <div className="container-custom">
-          <div className="max-w-4xl mx-auto text-center">
+      <section
+        className="relative overflow-hidden bg-gradient-to-br from-neutral-50 via-white to-primary-50/40 py-16 sm:py-20 lg:py-24"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-80"
+          style={{
+            backgroundImage:
+              "radial-gradient(ellipse at 78% 24%, rgba(96,165,250,0.58), transparent 38%), radial-gradient(ellipse at 58% 100%, rgba(99,102,241,0.28), transparent 42%), linear-gradient(rgba(59,130,246,0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(59,130,246,0.055) 1px, transparent 1px)",
+            backgroundSize: "auto, auto, 44px 44px, 44px 44px",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 -top-32 h-[28rem] w-[28rem] rounded-full bg-primary-300/35 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-40 right-[22%] h-72 w-72 rounded-full bg-navy-200/30 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-[13%] top-1/2 hidden h-56 w-56 -translate-y-1/2 rounded-full border border-primary-300/30 lg:block"
+        >
+          <div className="absolute inset-6 rounded-full border border-primary-300/25" />
+          <div className="absolute -right-2 top-1/3 h-3 w-3 rounded-full bg-primary-400/70 shadow-[0_0_22px_rgba(59,130,246,0.6)]" />
+        </div>
+        <div className="container-custom relative z-10">
+          <div className="max-w-4xl">
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
+              initial={{ opacity: 0.62, y: 12 }}
+              animate={isPageReady ? { opacity: 1, y: 0 } : { opacity: 0.62, y: 12 }}
+              transition={{ duration: 0.3 }}
+              className="mb-5"
             >
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold text-neutral-900 mb-6">
-                Get in <span className="gradient-text">Touch</span>
-              </h1>
-
-              <p className="text-xl md:text-2xl text-neutral-600 mb-8 max-w-3xl mx-auto leading-relaxed">
-                Ready to transform your business? Let's discuss how our
-                solutions can help you achieve your goals. We're here to help.
-              </p>
+              <Badge variant="primary" size="lg" className="gap-1.5">
+                <Mail className="h-4 w-4" />
+                Contact Us
+              </Badge>
             </motion.div>
+            <motion.h1
+              initial={{ opacity: 0.62, y: 14 }}
+              animate={isPageReady ? { opacity: 1, y: 0 } : { opacity: 0.62, y: 14 }}
+              transition={{ duration: 0.3, delay: 0.06 }}
+              className="mb-5 max-w-4xl text-3xl font-display font-bold leading-tight tracking-tight text-neutral-900 sm:text-4xl md:text-5xl lg:text-6xl"
+            >
+              Get in{" "}
+              <span className="bg-gradient-to-r from-navy-600 via-primary-600 to-emerald-600 bg-clip-text text-transparent">
+                Touch
+              </span>
+            </motion.h1>
+            <motion.p
+              initial={{ opacity: 0.65, y: 12 }}
+              animate={isPageReady ? { opacity: 1, y: 0 } : { opacity: 0.65, y: 12 }}
+              transition={{ duration: 0.3, delay: 0.12 }}
+              className="max-w-3xl text-base leading-relaxed text-neutral-600 sm:text-lg md:text-xl"
+            >
+              Ready to transform your business? Let&apos;s discuss how our
+              solutions can help you achieve your goals. We&apos;re here to help.
+            </motion.p>
           </div>
         </div>
       </section>
@@ -167,9 +213,10 @@ const Contact = () => {
           <div className="grid lg:grid-cols-2 gap-12">
             {/* Contact Form */}
             <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
+              initial={{ opacity: 0.62, y: 12 }}
+              whileInView={{ opacity: 1, x: 0, y: 0 }}
+              transition={{ duration: 0.3, ease: "easeOut" }}
+              viewport={{ once: true }}
             >
               <Card className="p-4 sm:p-6 md:p-8 scroll-mt-24" ref={formSectionRef}>
                 <h2 className="text-2xl sm:text-3xl font-display font-bold text-neutral-900 mb-6">
@@ -277,10 +324,11 @@ const Contact = () => {
 
             {/* Contact Information */}
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
+              initial={{ opacity: 0.62, y: 12 }}
+              whileInView={{ opacity: 1, x: 0, y: 0 }}
+              transition={{ duration: 0.3, ease: "easeOut", delay: 0.12 }}
               className="space-y-8"
+              viewport={{ once: true }}
             >
               <div>
                 <h2 className="text-3xl font-display font-bold text-neutral-900 mb-6">
@@ -296,9 +344,11 @@ const Contact = () => {
                 {contactInfo.map((info, index) => (
                   <motion.div
                     key={index}
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 0.62, y: 12 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: index * 0.1 }}
+                    whileHover={{ y: -4 }}
+                    transition={{ duration: 0.3, ease: "easeOut", delay: Math.min(index * 0.04, 0.12) }}
+                    viewport={{ once: true }}
                   >
                     <Card className="p-6">
                       <div className="flex items-start space-x-4">
@@ -340,17 +390,20 @@ const Contact = () => {
         <div className="container-custom">
           <div className="text-center mb-16">
             <motion.h2
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0.62, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-neutral-900 mb-6"
+              viewport={{ once: true }}
+              transition={{ duration: 0.3, ease: "easeOut" }}
             >
               Get in Touch with the Right Team
             </motion.h2>
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0.62, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
+              transition={{ duration: 0.3, ease: "easeOut", delay: 0.1 }}
               className="text-xl text-neutral-600 max-w-3xl mx-auto"
+              viewport={{ once: true }}
             >
               Connect with the right department for faster, more targeted
               assistance.
@@ -361,9 +414,10 @@ const Contact = () => {
             {departments.map((dept, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0.62, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
+                transition={{ duration: 0.3, ease: "easeOut", delay: Math.min(index * 0.04, 0.12) }}
+                viewport={{ once: true }}
               >
                 <Card hover className="text-center h-full">
                   <div className="w-16 h-16 bg-primary-100 rounded-xl flex items-center justify-center mx-auto mb-4">
@@ -391,26 +445,30 @@ const Contact = () => {
         <div className="container-custom">
           <div className="max-w-4xl mx-auto text-center">
             <motion.h2
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0.62, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-white mb-6"
+              viewport={{ once: true }}
+              transition={{ duration: 0.3, ease: "easeOut" }}
             >
               Ready to Get Started?
             </motion.h2>
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0.62, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
+              transition={{ duration: 0.3, ease: "easeOut", delay: 0.1 }}
               className="text-xl text-primary-100 mb-8 max-w-2xl mx-auto"
+              viewport={{ once: true }}
             >
               Schedule a consultation with our experts and discover how we can
               help transform your business with our technology solutions.
             </motion.p>
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0.62, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
+              transition={{ duration: 0.3, ease: "easeOut", delay: 0.12 }}
               className="flex flex-col sm:flex-row gap-4 justify-center"
+              viewport={{ once: true }}
             >
               <Button
                 size="lg"

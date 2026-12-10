@@ -33,25 +33,26 @@ const VerifyCertificate = () => {
   return (
     <div className="min-h-screen pt-20">
       {/* Hero */}
-      <section className="section-padding bg-gradient-to-br from-primary-50 via-white to-navy-50 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Cg%20fill%3D%22%233B82F6%22%20fill-opacity%3D%220.05%22%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2230%22%20r%3D%222%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-80" />
+      <section className="section-padding !py-10 sm:!py-12 lg:!py-14 bg-gradient-to-br from-primary-50 via-white to-navy-50 relative overflow-hidden">
+        <div aria-hidden="true" className="absolute -right-24 -top-28 h-72 w-72 rounded-full bg-primary-200/30 blur-3xl" />
+        <div aria-hidden="true" className="absolute -bottom-32 left-1/4 h-64 w-64 rounded-full bg-emerald-100/40 blur-3xl" />
 
         <div className="container-custom relative z-10">
           <Link
             to="/buland-parwaz"
-            className="inline-flex items-center gap-2 text-sm font-medium text-neutral-600 hover:text-primary-600 transition-colors mb-8"
+            className="inline-flex items-center gap-2 text-sm font-medium text-neutral-600 hover:text-primary-600 transition-colors mb-6"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Buland Parwaz Program
           </Link>
 
-          <div className="max-w-3xl mx-auto text-center mb-12">
+          <div className="max-w-3xl mx-auto text-center mb-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.6 }}
             >
-              <div className="w-52 sm:w-48 md:w-52 mx-auto mb-6">
+              <div className="w-36 sm:w-40 md:w-44 mx-auto mb-4">
                 <img
                   src={BulandParwazLogo}
                   alt="Buland Parwaz Program"
@@ -59,15 +60,16 @@ const VerifyCertificate = () => {
                 />
               </div>
 
-              <Badge variant="primary" size="lg" className="mb-6 gap-1.5">
+              <Badge variant="primary" size="lg" className="mb-4 gap-1.5">
                 <ShieldCheck className="w-4 h-4" />
                 Official Verification Portal
               </Badge>
 
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-neutral-900 mb-6">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-neutral-900 mb-4 leading-tight">
                 Certificate Verification
               </h1>
 
+              <div className="h-1 w-16 rounded-full bg-gradient-to-r from-primary-500 to-emerald-400 mx-auto mb-4" />
               <p className="text-base sm:text-lg md:text-xl text-neutral-600 leading-relaxed max-w-2xl mx-auto">
                 Confirm the authenticity of a Buland Parwaz credential. Enter
                 the certificate code from your certificate to view verified
@@ -85,7 +87,7 @@ const VerifyCertificate = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.4 }}
-            className="text-center text-sm text-neutral-500 mt-8 max-w-xl mx-auto"
+            className="text-center text-sm text-neutral-500 mt-6 max-w-xl mx-auto"
           >
             Direct verification links are supported, e.g.{" "}
             <span className="font-mono text-primary-600">
@@ -115,10 +117,10 @@ const VerifyCertificate = () => {
             ].map((item, index) => (
               <motion.div
                 key={item.title}
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0.9, y: 6 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
+                transition={{ duration: 0.3, ease: "easeOut", delay: Math.min(index * 0.04, 0.12) }}
                 className="p-5 rounded-xl bg-neutral-50 border border-neutral-100"
               >
                 <div className="w-10 h-10 rounded-lg bg-primary-100 flex items-center justify-center mx-auto mb-3">

@@ -57,9 +57,11 @@ const Footer = () => {
           {/* Company Info */}
           <div className="sm:col-span-2 flex flex-col items-center sm:items-start">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0.9, y: 6 }}
               whileInView={{ opacity: 1, y: 0 }}
               className="w-full flex flex-col items-center sm:items-start"
+              viewport={{ once: true }}
+              transition={{ duration: 0.3, ease: "easeOut" }}
             >
               <div className="mb-6">
                 <Link to="/" className="inline-flex items-center justify-center sm:justify-start">
@@ -115,10 +117,11 @@ const Footer = () => {
               Services
             </p>
             <motion.ul
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0.9, y: 6 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
+              transition={{ duration: 0.3, ease: "easeOut", delay: 0.1 }}
               className="space-y-2"
+              viewport={{ once: true }}
             >
               {footerLinks.services.map((link, index) => (
                 <li key={index}>
@@ -138,10 +141,11 @@ const Footer = () => {
               Company
             </p>
             <motion.ul
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0.9, y: 6 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
+              transition={{ duration: 0.3, ease: "easeOut", delay: 0.1 }}
               className="space-y-2"
+              viewport={{ once: true }}
             >
               {footerLinks.company.map((link, index) => (
                 <li key={index}>
@@ -161,10 +165,11 @@ const Footer = () => {
               Resources
             </p>
             <motion.ul
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0.9, y: 6 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
+              transition={{ duration: 0.3, ease: "easeOut", delay: 0.1 }}
               className="space-y-2"
+              viewport={{ once: true }}
             >
               {footerLinks.resources.map((link, index) => (
                 <li key={index}>
@@ -186,18 +191,21 @@ const Footer = () => {
         <div className="container-custom py-6">
           <div className="flex flex-col md:flex-row items-center justify-center md:justify-between gap-4 text-center md:text-left">
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0.9, y: 6 }}
               whileInView={{ opacity: 1, y: 0 }}
               className="text-neutral-400 text-sm max-w-prose"
+              viewport={{ once: true }}
+              transition={{ duration: 0.3, ease: "easeOut" }}
             >
               © {currentYear} {COMPANY_LEGAL_NAME} All rights reserved.
             </motion.p>
 
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0.9, y: 6 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
+              transition={{ duration: 0.3, ease: "easeOut", delay: 0.1 }}
               className="flex items-center justify-center gap-6"
+              viewport={{ once: true }}
             >
               {socialLinks.map((social, index) => (
                 <a

@@ -49,7 +49,7 @@ const BulandParwaz = () => {
   }, []);
 
   const scrollToCourses = useCallback(() => {
-    document.getElementById("courses")?.scrollIntoView({ behavior: "smooth" });
+    document.getElementById("courses")?.scrollIntoView({ behavior: "auto" });
   }, []);
 
   return (
@@ -167,10 +167,11 @@ const BulandParwaz = () => {
       <section className="section-padding bg-gradient-to-br from-primary-600 via-primary-700 to-navy-700">
         <div className="container-custom">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0.9, y: 6 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="max-w-3xl mx-auto text-center"
+            transition={{ duration: 0.3, ease: "easeOut" }}
           >
             <div className="w-14 h-14 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center mx-auto mb-6">
               <ShieldCheck className="w-7 h-7 text-white" />
